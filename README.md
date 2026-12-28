@@ -43,3 +43,5 @@ output, the ledger file and HTTP answers. They can check any build of tally:
 ```
 TALLY_BIN=/path/to/another/tally python3 conformance/run.py
 ```
+
+Tested from aiden
