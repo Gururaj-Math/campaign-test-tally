@@ -1,0 +1,105 @@
+{
+  "name": "06-ledger-file",
+  "files": {
+    "tally.jsonl": "{\"amount_cents\": -500, \"category\": \"coffee\", \"date\": \"2026-05-01\", \"id\": 2, \"note\": \"\", \"payee\": \"Café\"}\n\n{\"amount_cents\": 100, \"date\": \"01/05/2026\", \"id\": 1, \"payee\": \"  Padded  \"}\n",
+    "notjson.jsonl": "{\"id\": 1\n",
+    "twice.jsonl": "{\"id\":1,\"date\":\"2026-01-01\",\"payee\":\"a\",\"amount_cents\":1}\n{\"id\":1,\"date\":\"2026-01-01\",\"payee\":\"b\",\"amount_cents\":1}\n",
+    "boolid.jsonl": "{\"id\":true,\"date\":\"2026-01-01\",\"payee\":\"a\",\"amount_cents\":1}\n",
+    "floatamount.jsonl": "{\"id\":1,\"date\":\"2026-01-01\",\"payee\":\"a\",\"amount_cents\":1.0}\n",
+    "nopayee.jsonl": "{\"id\":1,\"date\":\"2026-01-01\",\"amount_cents\":1}\n",
+    "baddate.jsonl": "{\"id\":1,\"date\":\"yesterday\",\"payee\":\"a\",\"amount_cents\":1}\n"
+  },
+  "steps": [
+    {
+      "args": [
+        "list",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "[\n  {\n    \"amount_cents\": 100,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-05-01\",\n    \"id\": 1,\n    \"note\": \"\",\n    \"payee\": \"Padded\"\n  },\n  {\n    \"amount_cents\": -500,\n    \"category\": \"coffee\",\n    \"date\": \"2026-05-01\",\n    \"id\": 2,\n    \"note\": \"\",\n    \"payee\": \"Café\"\n  }\n]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-05-02",
+        "Next id",
+        "1"
+      ],
+      "exit": 0,
+      "stdout": "Added #3: 2026-05-02 Next id 1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "--file",
+        "notjson.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: notjson.jsonl line 1: not JSON\n"
+    },
+    {
+      "args": [
+        "--file",
+        "twice.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: twice.jsonl line 2: id 1 is used twice\n"
+    },
+    {
+      "args": [
+        "--file",
+        "boolid.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: boolid.jsonl line 1: id must be a whole number from 1\n"
+    },
+    {
+      "args": [
+        "--file",
+        "floatamount.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: floatamount.jsonl line 1: amount_cents must be a whole number\n"
+    },
+    {
+      "args": [
+        "--file",
+        "nopayee.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: nopayee.jsonl line 1: missing field payee\n"
+    },
+    {
+      "args": [
+        "--file",
+        "missing.jsonl",
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "0 transaction(s), total 0.00\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "--file",
+        "baddate.jsonl",
+        "list"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: baddate.jsonl line 1: not a date: 'yesterday'\n"
+    }
+  ],
+  "ledger": "{\"amount_cents\": 100, \"category\": \"uncategorized\", \"date\": \"2026-05-01\", \"id\": 1, \"note\": \"\", \"payee\": \"Padded\"}\n{\"amount_cents\": -500, \"category\": \"coffee\", \"date\": \"2026-05-01\", \"id\": 2, \"note\": \"\", \"payee\": \"Café\"}\n{\"amount_cents\": 100, \"category\": \"uncategorized\", \"date\": \"2026-05-02\", \"id\": 3, \"note\": \"\", \"payee\": \"Next id\"}\n"
+}

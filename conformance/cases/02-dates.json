@@ -1,0 +1,198 @@
+{
+  "name": "02-dates",
+  "steps": [
+    {
+      "args": [
+        "add",
+        "2026-01-31",
+        "ISO",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #1: 2026-01-31 ISO -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "31/01/2026",
+        "Day first",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #2: 2026-01-31 Day first -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "Jan 31, 2026",
+        "Month name",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #3: 2026-01-31 Month name -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "31 Jan 2026",
+        "Day month name",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #4: 2026-01-31 Day month name -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "20260131",
+        "Compact",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #5: 2026-01-31 Compact -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-1-5",
+        "Short ISO",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #6: 2026-01-05 Short ISO -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "jan 5, 2026",
+        "Lower month",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #7: 2026-01-05 Lower month -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "  5   JAN   2026 ",
+        "Loose spaces",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #8: 2026-01-05 Loose spaces -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "29/02/2028",
+        "Leap day",
+        "-1"
+      ],
+      "exit": 0,
+      "stdout": "Added #9: 2028-02-29 Leap day -1.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "29/02/2026",
+        "No leap day",
+        "-1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a date: '29/02/2026'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-02-30",
+        "Feb 30",
+        "-1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a date: '2026-02-30'\n"
+    },
+    {
+      "args": [
+        "add",
+        "01/13/2026",
+        "Month 13",
+        "-1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a date: '01/13/2026'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-31T10:00:00",
+        "With time",
+        "-1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a date: '2026-01-31T10:00:00'\n"
+    },
+    {
+      "args": [
+        "add",
+        "",
+        "Empty",
+        "-1"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a date: ''\n"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "   6  2026-01-05         -1.00  uncategorized   Short ISO\n   7  2026-01-05         -1.00  uncategorized   Lower month\n   8  2026-01-05         -1.00  uncategorized   Loose spaces\n   1  2026-01-31         -1.00  uncategorized   ISO\n   2  2026-01-31         -1.00  uncategorized   Day first\n   3  2026-01-31         -1.00  uncategorized   Month name\n   4  2026-01-31         -1.00  uncategorized   Day month name\n   5  2026-01-31         -1.00  uncategorized   Compact\n   9  2028-02-29         -1.00  uncategorized   Leap day\n9 transaction(s), total -9.00\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--month",
+        "2026-01"
+      ],
+      "exit": 0,
+      "stdout": "   6  2026-01-05         -1.00  uncategorized   Short ISO\n   7  2026-01-05         -1.00  uncategorized   Lower month\n   8  2026-01-05         -1.00  uncategorized   Loose spaces\n   1  2026-01-31         -1.00  uncategorized   ISO\n   2  2026-01-31         -1.00  uncategorized   Day first\n   3  2026-01-31         -1.00  uncategorized   Month name\n   4  2026-01-31         -1.00  uncategorized   Day month name\n   5  2026-01-31         -1.00  uncategorized   Compact\n8 transaction(s), total -8.00\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--month",
+        "2026-1"
+      ],
+      "exit": 0,
+      "stdout": "0 transaction(s), total 0.00\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--month",
+        "January"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not a month: 'January' (use YYYY-MM)\n"
+    }
+  ],
+  "ledger": "{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-31\", \"id\": 1, \"note\": \"\", \"payee\": \"ISO\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-31\", \"id\": 2, \"note\": \"\", \"payee\": \"Day first\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-31\", \"id\": 3, \"note\": \"\", \"payee\": \"Month name\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-31\", \"id\": 4, \"note\": \"\", \"payee\": \"Day month name\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-31\", \"id\": 5, \"note\": \"\", \"payee\": \"Compact\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 6, \"note\": \"\", \"payee\": \"Short ISO\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 7, \"note\": \"\", \"payee\": \"Lower month\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 8, \"note\": \"\", \"payee\": \"Loose spaces\"}\n{\"amount_cents\": -100, \"category\": \"uncategorized\", \"date\": \"2028-02-29\", \"id\": 9, \"note\": \"\", \"payee\": \"Leap day\"}\n"
+}

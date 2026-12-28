@@ -1,0 +1,455 @@
+{
+  "name": "09-http",
+  "steps": [],
+  "http": [
+    {
+      "request": {
+        "method": "GET",
+        "path": "/health"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "status": "ok",
+          "version": "1.0.0"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "count": 0,
+          "transactions": []
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-01",
+          "payee": "Tesco",
+          "amount": "-12.345"
+        }
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "amount_cents": -1234,
+          "category": "groceries",
+          "date": "2026-07-01",
+          "id": 1,
+          "note": "",
+          "payee": "Tesco"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "01/07/2026",
+          "payee": "TESCO",
+          "amount": "(12.34)"
+        }
+      },
+      "answer": {
+        "status": 409,
+        "json": {
+          "error": "this transaction is already in the ledger"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-02",
+          "payee": "Café ☕",
+          "amount": 5,
+          "note": "tip"
+        }
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "amount_cents": 500,
+          "category": "coffee",
+          "date": "2026-07-02",
+          "id": 2,
+          "note": "tip",
+          "payee": "Café ☕"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-02",
+          "payee": "Float",
+          "amount": 0.1
+        }
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "amount_cents": 10,
+          "category": "uncategorized",
+          "date": "2026-07-02",
+          "id": 3,
+          "note": "",
+          "payee": "Float"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-03",
+          "payee": "Uber",
+          "amount": "-9",
+          "category": "work"
+        }
+      },
+      "answer": {
+        "status": 201,
+        "json": {
+          "amount_cents": -900,
+          "category": "work",
+          "date": "2026-07-03",
+          "id": 4,
+          "note": "",
+          "payee": "Uber"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "payee": "No date",
+          "amount": "1"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "missing field: date"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-03",
+          "payee": "  ",
+          "amount": "1"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "missing field: payee"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "tomorrow",
+          "payee": "x",
+          "amount": "1"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "not a date: 'tomorrow'"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "body": {
+          "date": "2026-07-03",
+          "payee": "x",
+          "amount": "lots"
+        }
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "not an amount: 'lots'"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "raw": "{not json"
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "the body is not JSON"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/transactions",
+        "raw": "[1, 2]"
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "the body must be an object"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "POST",
+        "path": "/nowhere",
+        "raw": "{}"
+      },
+      "answer": {
+        "status": 404,
+        "json": {
+          "error": "no such path: /nowhere"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions?month=2026-07"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "count": 4,
+          "transactions": [
+            {
+              "amount_cents": -1234,
+              "category": "groceries",
+              "date": "2026-07-01",
+              "id": 1,
+              "note": "",
+              "payee": "Tesco"
+            },
+            {
+              "amount_cents": 500,
+              "category": "coffee",
+              "date": "2026-07-02",
+              "id": 2,
+              "note": "tip",
+              "payee": "Café ☕"
+            },
+            {
+              "amount_cents": 10,
+              "category": "uncategorized",
+              "date": "2026-07-02",
+              "id": 3,
+              "note": "",
+              "payee": "Float"
+            },
+            {
+              "amount_cents": -900,
+              "category": "work",
+              "date": "2026-07-03",
+              "id": 4,
+              "note": "",
+              "payee": "Uber"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions?category=work"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "count": 1,
+          "transactions": [
+            {
+              "amount_cents": -900,
+              "category": "work",
+              "date": "2026-07-03",
+              "id": 4,
+              "note": "",
+              "payee": "Uber"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions?month=2026-07&category=groceries"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "count": 1,
+          "transactions": [
+            {
+              "amount_cents": -1234,
+              "category": "groceries",
+              "date": "2026-07-01",
+              "id": 1,
+              "note": "",
+              "payee": "Tesco"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/transactions?month=July"
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "not a month: 'July' (use YYYY-MM)"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/reports/2026-07"
+      },
+      "answer": {
+        "status": 200,
+        "json": {
+          "by_category": [
+            {
+              "category": "groceries",
+              "cents": 1234,
+              "count": 1,
+              "percent": "57.8"
+            },
+            {
+              "category": "work",
+              "cents": 900,
+              "count": 1,
+              "percent": "42.2"
+            }
+          ],
+          "expense_cents": 2134,
+          "income_cents": 510,
+          "month": "2026-07",
+          "net_cents": -1624,
+          "top_payees": [
+            {
+              "cents": 1234,
+              "payee": "Tesco"
+            },
+            {
+              "cents": 900,
+              "payee": "Uber"
+            }
+          ],
+          "transactions": 4,
+          "weeks": [
+            {
+              "net_cents": -1624,
+              "week": "2026-W27"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/reports/2026-99"
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "not a month: '2026-99' (use YYYY-MM)"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/reports/"
+      },
+      "answer": {
+        "status": 400,
+        "json": {
+          "error": "not a month: '' (use YYYY-MM)"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "path": "/nothing"
+      },
+      "answer": {
+        "status": 404,
+        "json": {
+          "error": "no such path: /nothing"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "PUT",
+        "path": "/transactions",
+        "raw": "{}"
+      },
+      "answer": {
+        "status": 405,
+        "json": {
+          "error": "PUT is not allowed"
+        }
+      }
+    },
+    {
+      "request": {
+        "method": "DELETE",
+        "path": "/transactions/1"
+      },
+      "answer": {
+        "status": 405,
+        "json": {
+          "error": "DELETE is not allowed"
+        }
+      }
+    }
+  ],
+  "ledger": "{\"amount_cents\": -1234, \"category\": \"groceries\", \"date\": \"2026-07-01\", \"id\": 1, \"note\": \"\", \"payee\": \"Tesco\"}\n{\"amount_cents\": 500, \"category\": \"coffee\", \"date\": \"2026-07-02\", \"id\": 2, \"note\": \"tip\", \"payee\": \"Café ☕\"}\n{\"amount_cents\": 10, \"category\": \"uncategorized\", \"date\": \"2026-07-02\", \"id\": 3, \"note\": \"\", \"payee\": \"Float\"}\n{\"amount_cents\": -900, \"category\": \"work\", \"date\": \"2026-07-03\", \"id\": 4, \"note\": \"\", \"payee\": \"Uber\"}\n"
+}

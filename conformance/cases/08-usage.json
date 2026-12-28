@@ -1,0 +1,55 @@
+{
+  "name": "08-usage",
+  "steps": [
+    {
+      "args": [],
+      "check_stderr": false,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "frobnicate"
+      ],
+      "check_stderr": false,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-01"
+      ],
+      "check_stderr": false,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "serve",
+        "--port",
+        "abc"
+      ],
+      "check_stderr": false,
+      "exit": 2,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "tally 1.0.0\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "report"
+      ],
+      "check_stderr": false,
+      "exit": 2,
+      "stdout": ""
+    }
+  ],
+  "check_ledger": false
+}

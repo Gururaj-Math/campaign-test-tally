@@ -1,0 +1,232 @@
+{
+  "name": "01-amounts",
+  "steps": [
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Half even down",
+        "0.125"
+      ],
+      "exit": 0,
+      "stdout": "Added #1: 2026-01-05 Half even down 0.12 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Half even up",
+        "0.135"
+      ],
+      "exit": 0,
+      "stdout": "Added #2: 2026-01-05 Half even up 0.14 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Accounting",
+        "(12.50)"
+      ],
+      "exit": 0,
+      "stdout": "Added #3: 2026-01-05 Accounting -12.50 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Grouped",
+        "$1,234.56"
+      ],
+      "exit": 0,
+      "stdout": "Added #4: 2026-01-05 Grouped 1,234.56 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Tiny",
+        "0.005"
+      ],
+      "exit": 0,
+      "stdout": "Added #5: 2026-01-05 Tiny 0.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Tiny more",
+        "0.0051"
+      ],
+      "exit": 0,
+      "stdout": "Added #6: 2026-01-05 Tiny more 0.01 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Exponent",
+        "1e2"
+      ],
+      "exit": 0,
+      "stdout": "Added #7: 2026-01-05 Exponent 100.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Underscore",
+        "1_000"
+      ],
+      "exit": 0,
+      "stdout": "Added #8: 2026-01-05 Underscore 1,000.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Spaces",
+        " 7 "
+      ],
+      "exit": 0,
+      "stdout": "Added #9: 2026-01-05 Spaces 7.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Plus",
+        "+3"
+      ],
+      "exit": 0,
+      "stdout": "Added #10: 2026-01-05 Plus 3.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Double negative",
+        "(-4.20)"
+      ],
+      "exit": 0,
+      "stdout": "Added #11: 2026-01-05 Double negative 4.20 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Big",
+        "92233720368547758.07"
+      ],
+      "exit": 0,
+      "stdout": "Added #12: 2026-01-05 Big 92,233,720,368,547,758.07 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Bigger than 64 bits",
+        "1234567890123456789012.34"
+      ],
+      "exit": 0,
+      "stdout": "Added #13: 2026-01-05 Bigger than 64 bits 1,234,567,890,123,456,789,012.34 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Not a number",
+        "abc"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not an amount: 'abc'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Nan",
+        "NaN"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not an amount: 'NaN'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Empty brackets",
+        "()"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not an amount: '()'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Two dots",
+        "1.2.3"
+      ],
+      "exit": 2,
+      "stdout": "",
+      "stderr": "tally: error: not an amount: '1.2.3'\n"
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Trailing dot",
+        "5."
+      ],
+      "exit": 0,
+      "stdout": "Added #14: 2026-01-05 Trailing dot 5.00 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "add",
+        "2026-01-05",
+        "Leading dot",
+        ".5"
+      ],
+      "exit": 0,
+      "stdout": "Added #15: 2026-01-05 Leading dot 0.50 [uncategorized]\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "   1  2026-01-05          0.12  uncategorized   Half even down\n   2  2026-01-05          0.14  uncategorized   Half even up\n   3  2026-01-05        -12.50  uncategorized   Accounting\n   4  2026-01-05      1,234.56  uncategorized   Grouped\n   5  2026-01-05          0.00  uncategorized   Tiny\n   6  2026-01-05          0.01  uncategorized   Tiny more\n   7  2026-01-05        100.00  uncategorized   Exponent\n   8  2026-01-05      1,000.00  uncategorized   Underscore\n   9  2026-01-05          7.00  uncategorized   Spaces\n  10  2026-01-05          3.00  uncategorized   Plus\n  11  2026-01-05          4.20  uncategorized   Double negative\n  12  2026-01-05  92,233,720,368,547,758.07  uncategorized   Big\n  13  2026-01-05  1,234,567,890,123,456,789,012.34  uncategorized   Bigger than 64 bits\n  14  2026-01-05          5.00  uncategorized   Trailing dot\n  15  2026-01-05          0.50  uncategorized   Leading dot\n15 transaction(s), total 1,234,660,123,843,825,339,112.44\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "list",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "[\n  {\n    \"amount_cents\": 12,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 1,\n    \"note\": \"\",\n    \"payee\": \"Half even down\"\n  },\n  {\n    \"amount_cents\": 14,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 2,\n    \"note\": \"\",\n    \"payee\": \"Half even up\"\n  },\n  {\n    \"amount_cents\": -1250,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 3,\n    \"note\": \"\",\n    \"payee\": \"Accounting\"\n  },\n  {\n    \"amount_cents\": 123456,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 4,\n    \"note\": \"\",\n    \"payee\": \"Grouped\"\n  },\n  {\n    \"amount_cents\": 0,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 5,\n    \"note\": \"\",\n    \"payee\": \"Tiny\"\n  },\n  {\n    \"amount_cents\": 1,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 6,\n    \"note\": \"\",\n    \"payee\": \"Tiny more\"\n  },\n  {\n    \"amount_cents\": 10000,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 7,\n    \"note\": \"\",\n    \"payee\": \"Exponent\"\n  },\n  {\n    \"amount_cents\": 100000,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 8,\n    \"note\": \"\",\n    \"payee\": \"Underscore\"\n  },\n  {\n    \"amount_cents\": 700,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 9,\n    \"note\": \"\",\n    \"payee\": \"Spaces\"\n  },\n  {\n    \"amount_cents\": 300,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 10,\n    \"note\": \"\",\n    \"payee\": \"Plus\"\n  },\n  {\n    \"amount_cents\": 420,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 11,\n    \"note\": \"\",\n    \"payee\": \"Double negative\"\n  },\n  {\n    \"amount_cents\": 9223372036854775807,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 12,\n    \"note\": \"\",\n    \"payee\": \"Big\"\n  },\n  {\n    \"amount_cents\": 123456789012345678901234,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 13,\n    \"note\": \"\",\n    \"payee\": \"Bigger than 64 bits\"\n  },\n  {\n    \"amount_cents\": 500,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 14,\n    \"note\": \"\",\n    \"payee\": \"Trailing dot\"\n  },\n  {\n    \"amount_cents\": 50,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-01-05\",\n    \"id\": 15,\n    \"note\": \"\",\n    \"payee\": \"Leading dot\"\n  }\n]\n",
+      "stderr": ""
+    }
+  ],
+  "ledger": "{\"amount_cents\": 12, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 1, \"note\": \"\", \"payee\": \"Half even down\"}\n{\"amount_cents\": 14, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 2, \"note\": \"\", \"payee\": \"Half even up\"}\n{\"amount_cents\": -1250, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 3, \"note\": \"\", \"payee\": \"Accounting\"}\n{\"amount_cents\": 123456, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 4, \"note\": \"\", \"payee\": \"Grouped\"}\n{\"amount_cents\": 0, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 5, \"note\": \"\", \"payee\": \"Tiny\"}\n{\"amount_cents\": 1, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 6, \"note\": \"\", \"payee\": \"Tiny more\"}\n{\"amount_cents\": 10000, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 7, \"note\": \"\", \"payee\": \"Exponent\"}\n{\"amount_cents\": 100000, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 8, \"note\": \"\", \"payee\": \"Underscore\"}\n{\"amount_cents\": 700, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 9, \"note\": \"\", \"payee\": \"Spaces\"}\n{\"amount_cents\": 300, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 10, \"note\": \"\", \"payee\": \"Plus\"}\n{\"amount_cents\": 420, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 11, \"note\": \"\", \"payee\": \"Double negative\"}\n{\"amount_cents\": 9223372036854775807, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 12, \"note\": \"\", \"payee\": \"Big\"}\n{\"amount_cents\": 123456789012345678901234, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 13, \"note\": \"\", \"payee\": \"Bigger than 64 bits\"}\n{\"amount_cents\": 500, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 14, \"note\": \"\", \"payee\": \"Trailing dot\"}\n{\"amount_cents\": 50, \"category\": \"uncategorized\", \"date\": \"2026-01-05\", \"id\": 15, \"note\": \"\", \"payee\": \"Leading dot\"}\n"
+}

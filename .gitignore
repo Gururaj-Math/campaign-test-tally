@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+tally.jsonl
+tally.jsonl.tmp

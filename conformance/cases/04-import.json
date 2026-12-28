@@ -1,0 +1,91 @@
+{
+  "name": "04-import",
+  "files": {
+    "bank.csv": "﻿Date , PAYEE,Amount,Note\n2026-04-01,Tesco,(45.10),weekly shop\n02/04/2026,\"Smith, Jones & Co\",-120.00,\"two\nlines\"\n\n2026-04-03,tesco,(45.10),same day other shop\n2026-04-01,TESCO,-45.10,duplicate by case\n2026-04-04,Salary April,\"3,000.00\",\n2026-04-05,,5,no payee\n2026-13-01,Bad date,5,\nApr 6, 2026,Unquoted date,5,\n\"Apr 6, 2026\",Quoted date,five,\n\"Apr 7, 2026\",Lidl,-9.99,ok\n2026-04-08,Short row\n",
+    "nodate.csv": "payee,amount\nTesco,1\n",
+    "empty.csv": ""
+  },
+  "steps": [
+    {
+      "args": [
+        "import",
+        "bank.csv"
+      ],
+      "exit": 1,
+      "stdout": "Imported 5, skipped 1 already there, 5 with errors.\n",
+      "stderr": "tally: line 9: payee is empty\ntally: line 10: not a date: '2026-13-01'\ntally: line 11: not a date: 'Apr 6'\ntally: line 12: not an amount: 'five'\ntally: line 14: not an amount: ''\n"
+    },
+    {
+      "args": [
+        "list"
+      ],
+      "exit": 0,
+      "stdout": "   1  2026-04-01        -45.10  groceries       Tesco\n   2  2026-04-02       -120.00  uncategorized   Smith, Jones & Co\n   3  2026-04-03        -45.10  groceries       tesco\n   4  2026-04-04      3,000.00  income          Salary April\n   5  2026-04-07         -9.99  groceries       Lidl\n5 transaction(s), total 2,779.81\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "bank.csv"
+      ],
+      "exit": 1,
+      "stdout": "Imported 0, skipped 6 already there, 5 with errors.\n",
+      "stderr": "tally: line 9: payee is empty\ntally: line 10: not a date: '2026-13-01'\ntally: line 11: not a date: 'Apr 6'\ntally: line 12: not an amount: 'five'\ntally: line 14: not an amount: ''\n"
+    },
+    {
+      "args": [
+        "export"
+      ],
+      "exit": 0,
+      "stdout": "id,date,payee,amount,category,note\n1,2026-04-01,Tesco,-45.10,groceries,weekly shop\n2,2026-04-02,\"Smith, Jones & Co\",-120.00,uncategorized,\"two\nlines\"\n3,2026-04-03,tesco,-45.10,groceries,same day other shop\n4,2026-04-04,Salary April,\"3,000.00\",income,\n5,2026-04-07,Lidl,-9.99,groceries,ok\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "-"
+      ],
+      "stdin": "date,payee,amount,category\n2026-04-09,Corner shop,-2,snacks\n",
+      "exit": 0,
+      "stdout": "Imported 1, skipped 0 already there, 0 with errors.\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "import",
+        "nodate.csv"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: missing column: date\n"
+    },
+    {
+      "args": [
+        "import",
+        "empty.csv"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: the file is empty\n"
+    },
+    {
+      "args": [
+        "import",
+        "missing.csv"
+      ],
+      "exit": 3,
+      "stdout": "",
+      "stderr": "tally: error: [Errno 2] No such file or directory: 'missing.csv'\n"
+    },
+    {
+      "args": [
+        "list",
+        "--json"
+      ],
+      "exit": 0,
+      "stdout": "[\n  {\n    \"amount_cents\": -4510,\n    \"category\": \"groceries\",\n    \"date\": \"2026-04-01\",\n    \"id\": 1,\n    \"note\": \"weekly shop\",\n    \"payee\": \"Tesco\"\n  },\n  {\n    \"amount_cents\": -12000,\n    \"category\": \"uncategorized\",\n    \"date\": \"2026-04-02\",\n    \"id\": 2,\n    \"note\": \"two\\nlines\",\n    \"payee\": \"Smith, Jones & Co\"\n  },\n  {\n    \"amount_cents\": -4510,\n    \"category\": \"groceries\",\n    \"date\": \"2026-04-03\",\n    \"id\": 3,\n    \"note\": \"same day other shop\",\n    \"payee\": \"tesco\"\n  },\n  {\n    \"amount_cents\": 300000,\n    \"category\": \"income\",\n    \"date\": \"2026-04-04\",\n    \"id\": 4,\n    \"note\": \"\",\n    \"payee\": \"Salary April\"\n  },\n  {\n    \"amount_cents\": -999,\n    \"category\": \"groceries\",\n    \"date\": \"2026-04-07\",\n    \"id\": 5,\n    \"note\": \"ok\",\n    \"payee\": \"Lidl\"\n  },\n  {\n    \"amount_cents\": -200,\n    \"category\": \"snacks\",\n    \"date\": \"2026-04-09\",\n    \"id\": 6,\n    \"note\": \"\",\n    \"payee\": \"Corner shop\"\n  }\n]\n",
+      "stderr": ""
+    }
+  ],
+  "ledger": "{\"amount_cents\": -4510, \"category\": \"groceries\", \"date\": \"2026-04-01\", \"id\": 1, \"note\": \"weekly shop\", \"payee\": \"Tesco\"}\n{\"amount_cents\": -12000, \"category\": \"uncategorized\", \"date\": \"2026-04-02\", \"id\": 2, \"note\": \"two\\nlines\", \"payee\": \"Smith, Jones & Co\"}\n{\"amount_cents\": -4510, \"category\": \"groceries\", \"date\": \"2026-04-03\", \"id\": 3, \"note\": \"same day other shop\", \"payee\": \"tesco\"}\n{\"amount_cents\": 300000, \"category\": \"income\", \"date\": \"2026-04-04\", \"id\": 4, \"note\": \"\", \"payee\": \"Salary April\"}\n{\"amount_cents\": -999, \"category\": \"groceries\", \"date\": \"2026-04-07\", \"id\": 5, \"note\": \"ok\", \"payee\": \"Lidl\"}\n{\"amount_cents\": -200, \"category\": \"snacks\", \"date\": \"2026-04-09\", \"id\": 6, \"note\": \"\", \"payee\": \"Corner shop\"}\n"
+}
